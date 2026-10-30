@@ -3,169 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kim Gabin - Profile</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <title>JavaScript 첫 수업</title>
+    
+    <style>
+     
+        body {
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+       
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+     
+        h3 {
+            color: #2980b9;
+            margin-top: 40px;
+        }
+
+      
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+      
+        input[type="number"] {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            width: 120px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+     
+        .content-box {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+      
+        .calculator-card {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .calculator-card h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        #total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+        }
+    </style>
 </head>
 <body>
+    <h1>오늘 수업 내용</h1>
+    
+    
+    <div class="content-box">
+        <h3 id="result" style="margin-top: 0;">여기</h3>
+        <button onclick="document.getElementById('result').textContent = '다시 변경';">텍스트 변경 클릭!</button>
+        <p class="test">여기는 문단입니다.</p>
+    </div>
 
-    <!-- 상단 고정 네비게이션 바 -->
-    <header class="site-header">
-        <div class="header-container">
-            <div class="logo">Gabin.log<span>.</span></div>
-            <nav class="nav-links">
-                <a href="#about">About</a>
-                <a href="#portfolio">Portfolio</a>
-                <a href="#contact" class="nav-cta">Contact</a>
-            </nav>
+   
+    <div class="content-box" id="js-output">
+        <script>
+           
+            document.getElementById("result").textContent = "javaScript 실행 성공!";
+            document.querySelector(".test").textContent = "CSS 선택자에 의해 선택하여 변경하였다.";
+
+            // 변수 연습 1
+            let user = "김가빈"; 
+            const n = 10; 
+            var h = 10;
+            user = "나나";
+            document.write(`<strong>[변수 연습 1]</strong><br>`);
+            document.write(`${user}님, 안녕하세요! <br> ${n}번 출석하셨습니다. <br><br>`);
+
+            let name = "김가빈";
+            let className = "자바 스크립트";
+            let classRoom = "601-2";
+            document.write(`안녕하세요, ${name}님. ${className} 수업에 오신 것을 환영합니다. 강의실은 ${classRoom}호 입니다.<br><br><hr style="border: 0; height: 1px; background: #eee; margin: 15px 0;">`);
+
+            // 변수 연습 2
+            let customerName = "김가빈";
+            let shopName = "무신사";
+            let product = "겨울 패딩 3개";
+            let price = "150,000";
+            let deliveryDate = "2026년 11월 15일"; 
+            let orderNumber = "ORD-20261115-777"; 
+
+            document.write(`<strong>[변수 연습 2 (주문내역)]</strong><br>`);
+            document.write(`안녕하세요, ${customerName} 고객님. **${shopName}**를 이용해 주셔서 감사합니다. 고객님께서 2026년 10월 29일 주문하신 ${product}의 주문이 정상적으로 접수되었습니다. 총 결제 금액은 ${price}원이며, 예상 배송일은 ${deliveryDate}입니다. 주문번호는 ${orderNumber}입니다. 추가 문의사항이 있으시면 언제든지 고객센터로 연락해 주세요. 감사합니다. ${shopName} 고객지원팀`);
+        </script>
+    </div>
+
+  
+    <div class="content-box">
+        <h3 style="margin-top: 0;">연산자 연습 결과</h3>
+        <script>
+          
+           // let number01 = Number(prompt("첫 번째 숫자를 입력하세요"));
+            //let number02 = Number(prompt("두 번째 숫자를 입력하세요"));
+            //let result = number01 + number02;
+            
+            document.write(`<p style="font-size: 18px; font-weight: bold; color: #27ae60;">${number01} + ${number02} = ${result}</p>`);
+        </script>
+    </div>
+
+
+    <div class="calculator-card">
+        <h3>☕ 커피값 계산기</h3>
+        <p style="color: #7f8c8d; font-size: 14px;">아메리카노 1잔 : 4,500원</p>
+        
+        <div style="margin: 20px 0;">
+            <label for="itemNum" style="display: block; margin-bottom: 5px; font-size: 14px; color: #555;">주문하실 잔 수를 입력하세요:</label>
+            <input type="number" id="itemNum" min="1" placeholder="예: 3">
         </div>
-    </header>
+        
+        <button onclick="calcCoffee()">결제 금액 계산하기</button>
+        <p id="total">결제하실 값: 0원</p>
+    </div>
+  
+    <script>
+     
+        function calcCoffee() {
+            let num03 = document.getElementById("itemNum").value;
+            
+          
+            if(num03 === "" || num03 <= 0) {
+                alert("정확한 잔 수를 입력해주세요!");
+                return;
+            }
 
-    <!-- 메인 인트로 섹션 -->
-    <section class="hero-section">
-        <div class="container">
-            <span class="sub-title">DIGITAL CONTENTS CREATOR</span>
-            <h1 class="main-title">
-                안녕하세요,<br>
-                인제대학교 멀티미디어학과<br>
-                디지털콘텐츠 전공자<br>
-                <span class="highlight">김가빈</span> 학생입니다.
-            </h1>
-        </div>
-    </section>
-
-    <!-- 자기소개 섹션 (카드 형태) -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <h2 class="section-heading">About Me</h2>
-            <div class="about-card">
-                <p>
-                    저만의 스타일로 웹디자인 하는 것을 좋아합니다.<br>
-                    주요 관심사로는 창의적인 <strong>그림 그리기</strong>를 즐겨하고 있습니다.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 포트폴리오 모음집 섹션 -->
-    <section id="portfolio" class="portfolio-section">
-        <div class="container">
-            <h2 class="section-heading">My Portfolio</h2>
-            <p class="contact-desc">지금까지 진행했던 웹 프로젝트 작업물 모음입니다.</p>
-
-            <div class="portfolio-grid">
-                <!-- 프로젝트 1: 첫번째 작품 -->
-                <div class="portfolio-card">
-                    <div class="portfolio-img-box">
-                        <span>Mini Web</span>
-                    </div>
-                    <div class="portfolio-content">
-                        <span class="project-tag">Web Publishing</span>
-                        <h3 class="project-title">첫 번째 프로젝트</h3>
-                        <p class="project-desc">
-                            HTML과 CSS를 활용하여 처음으로 구성해 본 미니 웹사이트 작업물입니다.
-                        </p>
-                        <div class="project-links">
-                            <a href="https://kgbn0615.github.io/miniweb-gabhin-/" target="_blank" class="project-btn">사이트 보기</a>
-                            <a href="https://github.com/kgbn0615/miniweb-gabhin-" target="_blank" class="project-btn outline">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 프로젝트 2: 두번째 작품 -->
-                <div class="portfolio-card">
-                    <div class="portfolio-img-box" style="background-color: #2c3e50;">
-                        <span>Portfolio V1</span>
-                    </div>
-                    <div class="portfolio-content">
-                        <span class="project-tag">UI/UX & Web</span>
-                        <h3 class="project-title">두 번째 프로젝트</h3>
-                        <p class="project-desc">
-                            나만의 개성을 담아 다양하게 구조화해 본 포트폴리오 웹사이트입니다.
-                        </p>
-                        <div class="project-links">
-                            <a href="https://kgbn0615.github.io/gabin-s-portfolio/" target="_blank" class="project-btn">사이트 보기</a>
-                            <a href="https://github.com/kgbn0615/gabin-s-portfolio" target="_blank" class="project-btn outline">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 프로젝트 3: 세번째 작품 (파티세리/베이커리) -->
-                <div class="portfolio-card">
-                    <div class="portfolio-img-box" style="background-color: #34495e;">
-                        <span>Bin's Bakery</span>
-                    </div>
-                    <div class="portfolio-content">
-                        <span class="project-tag">Responsive Web</span>
-                        <h3 class="project-title">빈스 베이커리 (파티세리)</h3>
-                        <p class="project-desc">
-                            달콤한 디저트와 슬라이드 쇼 기능을 담아 완성도 있게 제작한 베이커리 웹사이트입니다.
-                        </p>
-                        <div class="project-links">
-                            <a href="https://kgbn0615.github.io/bin-s-bakery/" target="_blank" class="project-btn">사이트 보기</a>
-                            <a href="https://github.com/kgbn0615/bin-s-bakery" target="_blank" class="project-btn outline">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 연락처 및 문의하기 섹션 -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <h2 class="section-heading">Contact & Inquiry</h2>
-            <p class="contact-desc">궁금한 점이 있으시다면 언제든지 편하게 문의해 주세요!</p>
-
-            <!-- 카드 형태의 연락처 정보 -->
-            <div class="info-card-grid">
-                <div class="info-card">
-                    <span class="card-label">Email</span>
-                    <span class="card-value">svbnm1123@gmail.com</span>
-                </div>
-                <div class="info-card">
-                    <span class="card-label">Instagram</span>
-                    <span class="card-value">@kgbn0615</span>
-                </div>
-                <div class="info-card">
-                    <span class="card-label">Phone</span>
-                    <span class="card-value">010-6458-7039</span>
-                </div>
-            </div>
-
-            <!-- 소셜 버튼 -->
-            <div class="social-links">
-                <a href="mailto:svbnm1123@gmail.com" class="social-btn">Email 보내기</a>
-                <a href="https://instagram.com/kgbn0615" target="_blank" class="social-btn">Instagram</a>
-                <a href="https://github.com/kgbn0615" target="_blank" class="social-btn">GitHub</a>
-            </div>
-
-            <!-- 문의하기 폼 카드 -->
-            <form class="inquiry-card-form" onsubmit="event.preventDefault(); alert('문의가 성공적으로 전송되었습니다!');">
-                <h3 class="form-title">메시지 남기기</h3>
-                <div class="form-group">
-                    <label for="name">이름</label>
-                    <input type="text" id="name" placeholder="이름을 입력해주세요" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">연락처/이메일</label>
-                    <input type="text" id="email" placeholder="답받으실 연락처나 이메일을 입력해주세요" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">문의 내용</label>
-                    <textarea id="message" rows="4" placeholder="남기실 말씀을 적어주세요" required></textarea>
-                </div>
-                <button type="submit" class="submit-btn">전송하기</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- 푸터 -->
-    <footer class="site-footer">
-        <p>&copy; 2026 Kim Gabin. All rights reserved.</p>
-    </footer>
-
+            let totalPrice = num03 * 4500;
+            
+            document.getElementById("total").textContent = `결제하실 값: ${totalPrice.toLocaleString()}원`;
+        }
+    </script>
 </body>
 </html>
