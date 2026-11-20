@@ -1,7 +1,308 @@
-.test {
-color:blue;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  /* 은은하게 퍼지는 연하늘 · 연분홍 · 연노랑 배경 */
+  background: radial-gradient(circle at 15% 20%, #e0f2fe 0%, transparent 45%),
+              radial-gradient(circle at 85% 25%, #fce7f3 0%, transparent 45%),
+              radial-gradient(circle at 50% 85%, #fef9c3 0%, transparent 50%),
+              #f8fafc;
+  color: #1e293b;
+}
 
+/* 메인 컨테이너 */
+.planner-shell {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 24px 50px rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  overflow: visible;
+}
 
-  
+/* 1. 상단 파스텔 그라데이션 배너 */
+.planner-banner {
+  background: linear-gradient(125deg, #d8f1ff 0%, #ffe4f2 52%, #fef7c3 100%);
+  padding: 30px 30px 46px;
+  border-radius: 28px 28px 24px 24px;
+}
+
+.banner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.date-chip,
+.count-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  color: #475569;
+}
+
+.planner-banner h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.planner-banner p {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+/* 진행률 게이지 */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #f472b6, #facc15);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+  min-width: 34px;
+  text-align: right;
+}
+
+/* 2. 경계선에 걸친 플로팅 캡슐 입력창 */
+.floating-input-capsule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -25px 24px 20px;
+  padding: 6px 6px 6px 18px;
+  background: #ffffff;
+  border-radius: 999px;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 10px 25px rgba(148, 163, 184, 0.16);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-input-capsule:focus-within {
+  border-color: #f9a8d4;
+  box-shadow: 0 10px 28px rgba(244, 114, 182, 0.18);
+}
+
+.input-hover-zone {
+  position: relative;
+  flex: 1;
+}
+
+#todo-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14.5px;
+  font-family: inherit;
+  color: #1e293b;
+  background: transparent;
+}
+
+#todo-input::placeholder {
+  color: #94a3b8;
+}
+
+.capsule-add-btn {
+  position: relative;
+  height: 38px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #1e293b;
+  background: linear-gradient(135deg, #bae6fd 0%, #fbcfe8 55%, #fef08a 100%);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.capsule-add-btn:hover {
+  transform: scale(1.03);
+  filter: brightness(0.97);
+}
+
+/* 3. 카드형 할 일 리스트 영역 */
+.list-section {
+  padding: 4px 24px 28px;
+}
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 개별 할 일 카드 (기존의 줄 긋기 방식 대신 둥근 카드 형태) */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 16px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: #fbcfe8;
+  box-shadow: 0 8px 20px rgba(148, 163, 184, 0.12);
+}
+
+.todo-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  flex: 1;
+}
+
+/* 둥근 사각형(스쿼클) 체크박스 */
+.check-box {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 1.8px solid #cbd5e1;
+  background: #ffffff;
+  color: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.todo-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1e293b;
+  transition: color 0.2s ease;
+}
+
+/* 완료 상태 스타일 */
+.todo-item.completed {
+  background: #f1f5f9;
+  border-color: transparent;
+}
+
+.todo-item.completed .check-box {
+  border-color: transparent;
+  background: linear-gradient(135deg, #7dd3fc, #f472b6);
+  color: #ffffff;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* 알약형 삭제 버튼 */
+.delete-btn {
+  position: relative;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.delete-btn:hover {
+  color: #e11d48;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+/* 빈 목록 안내 문구 */
+.empty-message {
+  text-align: center;
+  padding: 28px 0 12px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* =========================================
+   공통 호버 툴팁(알림 말풍선)
+   ========================================= */
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 30;
+}
+
+.todo-content[data-tooltip]::after {
+  left: 0;
+  transform: translateX(0) translateY(4px);
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.todo-content[data-tooltip]:hover::after {
+  transform: translateX(0) translateY(0);
 }

@@ -1,199 +1,53 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript 첫 수업</title>
-    
-    <style>
-     
-        body {
-            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
-            line-height: 1.6;
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-       
-        h1 {
-            color: #2c3e50;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
-            margin-bottom: 30px;
-        }
-
-     
-        h3 {
-            color: #2980b9;
-            margin-top: 40px;
-        }
-
-      
-        button {
-            background-color: #3498db;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-size: 14px;
-            cursor: pointer;
-            transition: background-color 0.3s, transform 0.1s;
-        }
-
-        button:hover {
-            background-color: #2980b9;
-        }
-
-        button:active {
-            transform: scale(0.97);
-        }
-
-      
-        input[type="number"] {
-            padding: 8px 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 16px;
-            width: 120px;
-            margin: 10px 0;
-            text-align: center;
-        }
-
-        input[type="number"]:focus {
-            outline: none;
-            border-color: #3498db;
-            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
-        }
-
-     
-        .content-box {
-            background-color: white;
-            padding: 20px 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            width: 100%;
-            max-width: 600px;
-            margin-bottom: 20px;
-        }
-
-      
-        .calculator-card {
-            background-color: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 12px;
-            padding: 30px;
-            text-align: center;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-            margin-top: 20px;
-        }
-
-        .calculator-card h3 {
-            margin-top: 0;
-            color: #2c3e50;
-        }
-
-        #total {
-            font-size: 18px;
-            font-weight: bold;
-            color: #e74c3c;
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px dashed #ccc;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 할 일</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <h1>오늘 수업 내용</h1>
-    
-    
-    <div class="content-box">
-        <h3 id="result" style="margin-top: 0;">여기</h3>
-        <button onclick="document.getElementById('result').textContent = '다시 변경';">텍스트 변경 클릭!</button>
-        <p class="test">여기는 문단입니다.</p>
-    </div>
+  <main class="planner-shell">
+    <!-- 상단 파스텔 그라데이션 헤더 영역 -->
+    <header class="planner-banner">
+      <div class="banner-top">
+        <span class="date-chip" id="today-date">TODAY</span>
+        <span class="count-chip" id="status-bar">전체 2개 · 완료 0개</span>
+      </div>
+      <h1>오늘의 할 일</h1>
+      <p>작은 목표부터 하나씩 차근차근 채워보세요.</p>
 
-   
-    <div class="content-box" id="js-output">
-        <script>
-           
-            document.getElementById("result").textContent = "javaScript 실행 성공!";
-            document.querySelector(".test").textContent = "CSS 선택자에 의해 선택하여 변경하였다.";
-
-            // 변수 연습 1
-            let user = "김가빈"; 
-            const n = 10; 
-            var h = 10;
-            user = "나나";
-            document.write(`<strong>[변수 연습 1]</strong><br>`);
-            document.write(`${user}님, 안녕하세요! <br> ${n}번 출석하셨습니다. <br><br>`);
-
-            let name = "김가빈";
-            let className = "자바 스크립트";
-            let classRoom = "601-2";
-            document.write(`안녕하세요, ${name}님. ${className} 수업에 오신 것을 환영합니다. 강의실은 ${classRoom}호 입니다.<br><br><hr style="border: 0; height: 1px; background: #eee; margin: 15px 0;">`);
-
-            // 변수 연습 2
-            let customerName = "김가빈";
-            let shopName = "무신사";
-            let product = "겨울 패딩 3개";
-            let price = "150,000";
-            let deliveryDate = "2026년 11월 15일"; 
-            let orderNumber = "ORD-20261115-777"; 
-
-            document.write(`<strong>[변수 연습 2 (주문내역)]</strong><br>`);
-            document.write(`안녕하세요, ${customerName} 고객님. **${shopName}**를 이용해 주셔서 감사합니다. 고객님께서 2026년 10월 29일 주문하신 ${product}의 주문이 정상적으로 접수되었습니다. 총 결제 금액은 ${price}원이며, 예상 배송일은 ${deliveryDate}입니다. 주문번호는 ${orderNumber}입니다. 추가 문의사항이 있으시면 언제든지 고객센터로 연락해 주세요. 감사합니다. ${shopName} 고객지원팀`);
-        </script>
-    </div>
-
-  
-    <div class="content-box">
-        <h3 style="margin-top: 0;">연산자 연습 결과</h3>
-        <script>
-          
-           // let number01 = Number(prompt("첫 번째 숫자를 입력하세요"));
-            //let number02 = Number(prompt("두 번째 숫자를 입력하세요"));
-            //let result = number01 + number02;
-            
-            document.write(`<p style="font-size: 18px; font-weight: bold; color: #27ae60;">${number01} + ${number02} = ${result}</p>`);
-        </script>
-    </div>
-
-
-    <div class="calculator-card">
-        <h3>☕ 커피값 계산기</h3>
-        <p style="color: #7f8c8d; font-size: 14px;">아메리카노 1잔 : 4,500원</p>
-        
-        <div style="margin: 20px 0;">
-            <label for="itemNum" style="display: block; margin-bottom: 5px; font-size: 14px; color: #555;">주문하실 잔 수를 입력하세요:</label>
-            <input type="number" id="itemNum" min="1" placeholder="예: 3">
+      <!-- 진행률 바 (새로운 디자인 포인트) -->
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
         </div>
-        
-        <button onclick="calcCoffee()">결제 금액 계산하기</button>
-        <p id="total">결제하실 값: 0원</p>
-    </div>
-  
-    <script>
-     
-        function calcCoffee() {
-            let num03 = document.getElementById("itemNum").value;
-            
-          
-            if(num03 === "" || num03 <= 0) {
-                alert("정확한 잔 수를 입력해주세요!");
-                return;
-            }
+        <span class="progress-text" id="progress-text">0%</span>
+      </div>
+    </header>
 
-            let totalPrice = num03 * 4500;
-            
-            document.getElementById("total").textContent = `결제하실 값: ${totalPrice.toLocaleString()}원`;
-        }
-    </script>
+    <!-- 배너와 리스트 경계에 떠 있는 캡슐형 입력창 -->
+    <div class="floating-input-capsule">
+      <div class="input-hover-zone" data-tooltip="할 일 추가">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="새로운 할 일을 입력하세요..."
+          autocomplete="off"
+        />
+      </div>
+      <button type="button" id="add-btn" class="capsule-add-btn" data-tooltip="입력한 할 일 추가">
+        + 추가
+      </button>
+    </div>
+
+    <!-- 개별 카드 형태로 분리된 할 일 목록 -->
+    <section class="list-section">
+      <ul class="todo-list" id="todo-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
