@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>오늘의 할 일</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <!-- [추가] 책 느낌을 주는 명조체 웹폰트 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="planner-shell">
-    <!-- 상단 파스텔 그라데이션 헤더 영역 -->
+    <!-- 상단 책 챕터 헤더 영역 -->
     <header class="planner-banner">
       <div class="banner-top">
         <span class="date-chip" id="today-date">TODAY</span>
@@ -27,7 +29,7 @@
       </div>
     </header>
 
-    <!-- 배너와 리스트 경계에 떠 있는 캡슐형 입력창 -->
+    <!-- 캡슐형 입력창 -->
     <div class="floating-input-capsule">
       <div class="input-hover-zone" data-tooltip="할 일 추가">
         <input
@@ -47,16 +49,14 @@
       </button>
     </div>
 
-    <!-- 개별 카드 형태로 분리된 할 일 목록 -->
+    <!-- 할 일 목록 영역 -->
     <section class="list-section">
-      <!-- 필터 버튼 + 전체 초기화 버튼 툴바 -->
       <div class="list-toolbar">
         <div class="filter-group" role="group" aria-label="할 일 상태 필터">
           <button type="button" class="filter-btn active" data-filter="all">전체</button>
           <button type="button" class="filter-btn" data-filter="active">진행 중</button>
           <button type="button" class="filter-btn" data-filter="completed">완료</button>
         </div>
-        <!-- [추가] 전체 초기화 버튼 -->
         <button type="button" id="clear-all-btn" class="clear-all-btn">전체 초기화</button>
       </div>
 
