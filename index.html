@@ -1,283 +1,53 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student Toolkit</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <!-- 고대비 리얼 글래스모피즘용 미드톤 오로라 오브 배경 -->
-    <div class="aurora-bg" aria-hidden="true">
-      <span class="orb orb-indigo"></span>
-      <span class="orb orb-sky"></span>
-      <span class="orb orb-coral"></span>
-      <span class="orb orb-mint"></span>
-      <span class="orb orb-center"></span>
-    </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 할 일</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="planner-shell">
+    <!-- 상단 파스텔 그라데이션 헤더 영역 -->
+    <header class="planner-banner">
+      <div class="banner-top">
+        <span class="date-chip" id="today-date">TODAY</span>
+        <span class="count-chip" id="status-bar">전체 2개 · 완료 0개</span>
+      </div>
+      <h1>오늘의 할 일</h1>
+      <p>작은 목표부터 하나씩 차근차근 채워보세요.</p>
 
-    <header class="app-header">
-      <div class="header-inner">
-        <span class="hero-badge">STUDENT WORKSPACE</span>
-        <h1>Student Toolkit</h1>
-        <p>대학생의 과제, 팀플, 일상 관리를 돕는 올인원 미니 도구 모음</p>
+      <!-- 진행률 바 (새로운 디자인 포인트) -->
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-text" id="progress-text">0%</span>
       </div>
     </header>
 
-    <main class="toolkit-container">
-      <div class="card-grid">
-        <!-- 1. 글자 수 계산기 -->
-        <section class="tool-card" id="card-char-counter">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-num">01</span>
-              <h2>글자 수 계산기</h2>
-            </div>
-            <p class="card-desc">자기소개서나 레포트 분량을 실시간으로 확인합니다.</p>
-          </div>
-          <div class="card-body">
-            <textarea
-              id="char-textarea"
-              rows="4"
-              placeholder="내용을 입력하세요..."
-            ></textarea>
-            <div class="inline-field">
-              <label class="checkbox-label" for="char-exclude-space">
-                <input type="checkbox" id="char-exclude-space" />
-                공백 제외
-              </label>
-              <button type="button" id="char-reset-btn" class="outline-btn">
-                초기화
-              </button>
-            </div>
-          </div>
-          <div class="result-box" id="char-result">총 0자 (공백 포함)</div>
-        </section>
-
-        <!-- 2. D-day 계산기 -->
-        <section class="tool-card" id="card-dday">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-num">02</span>
-              <h2>D-day 계산기</h2>
-            </div>
-            <p class="card-desc">시험일, 과제 마감일, 종강까지 남은 날짜를 계산합니다.</p>
-          </div>
-          <div class="card-body">
-            <input
-              type="text"
-              id="dday-name-input"
-              placeholder="일정 이름 (예: 중간고사)"
-            />
-            <input type="date" id="dday-date-input" />
-            <div class="input-row">
-              <button type="button" id="dday-calc-btn" class="primary-btn flex-1">
-                D-day 계산
-              </button>
-              <button type="button" id="dday-reset-btn" class="outline-btn">
-                초기화
-              </button>
-            </div>
-          </div>
-          <div class="result-box" id="dday-result">목표 날짜를 선택해 주세요.</div>
-        </section>
-
-        <!-- 3. 랜덤 순서 정하기 -->
-        <section class="tool-card" id="card-random-order">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-num">03</span>
-              <h2>랜덤 순서 정하기</h2>
-            </div>
-            <p class="card-desc">발표 순서나 조별 역할을 공정하게 무작위로 섞습니다.</p>
-          </div>
-          <div class="card-body">
-            <textarea
-              id="random-names-textarea"
-              rows="4"
-              placeholder="한 줄에 한 명씩 이름을 입력하세요"
-            ></textarea>
-            <button type="button" id="random-sort-btn" class="primary-btn">
-              순서 정하기
-            </button>
-          </div>
-          <div class="result-box" id="random-result">결과가 여기에 표시됩니다.</div>
-        </section>
-
-        <!-- 4. 팀 구성하기 -->
-        <section class="tool-card" id="card-team-builder">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-num">04</span>
-              <h2>팀 구성하기</h2>
-            </div>
-            <p class="card-desc">전체 인원을 기준에 맞춰 중복 없이 무작위 팀으로 나눕니다.</p>
-          </div>
-          <div class="card-body">
-            <textarea
-              id="team-members-textarea"
-              rows="3"
-              placeholder="학생 이름을 한 줄에 한 명씩 입력하세요"
-            ></textarea>
-            <div class="radio-group" role="radiogroup" aria-label="팀 배정 기준">
-              <label class="radio-label" for="team-mode-count">
-                <input
-                  type="radio"
-                  name="team-mode"
-                  id="team-mode-count"
-                  value="team-count"
-                  checked
-                />
-                팀 수 기준
-              </label>
-              <label class="radio-label" for="team-mode-member">
-                <input
-                  type="radio"
-                  name="team-mode"
-                  id="team-mode-member"
-                  value="member-count"
-                />
-                팀당 인원 기준
-              </label>
-            </div>
-            <input
-              type="number"
-              id="team-number-input"
-              min="1"
-              value="2"
-              placeholder="나눌 팀 수 입력"
-            />
-            <button type="button" id="team-build-btn" class="primary-btn">
-              팀 구성하기
-            </button>
-          </div>
-          <div class="result-box" id="team-result">구성된 팀 명단이 표시됩니다.</div>
-        </section>
-
-        <!-- 5. 발표 시간 계산기 -->
-        <section class="tool-card" id="card-speech-time">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-num">05</span>
-              <h2>발표 시간 계산기</h2>
-            </div>
-            <p class="card-desc">공백 제외 글자 수와 발표 속도로 예상 시간을 계산합니다.</p>
-          </div>
-          <div class="card-body">
-            <textarea
-              id="speech-script-textarea"
-              rows="3"
-              placeholder="발표 원고를 입력하세요..."
-            ></textarea>
-            <div class="inline-field">
-              <label for="speech-speed-select">발표 속도</label>
-              <select id="speech-speed-select">
-                <option value="250">느리게 (250자/분)</option>
-                <option value="300" selected>보통 (300자/분)</option>
-                <option value="350">빠르게 (350자/분)</option>
-              </select>
-            </div>
-          </div>
-          <div class="result-box" id="speech-result">
-            <div>예상 소요 시간: 0분 0초 (공백 제외 0자)</div>
-            <p class="result-note">※ 예상치이며 실제 발표 시간과 다를 수 있습니다.</p>
-          </div>
-        </section>
-
-        <!-- 6. 스톱워치 -->
-        <section class="tool-card" id="card-stopwatch">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-num">06</span>
-              <h2>스톱워치</h2>
-            </div>
-            <p class="card-desc">발표 연습 시간이나 집중 공부 시간을 측정합니다.</p>
-          </div>
-          <div class="card-body stopwatch-body">
-            <div class="result-box stopwatch-display" id="stopwatch-display">
-              00:00
-            </div>
-            <div class="button-group">
-              <button type="button" id="stopwatch-start-btn" class="primary-btn">
-                시작
-              </button>
-              <button type="button" id="stopwatch-stop-btn" class="secondary-btn">
-                정지
-              </button>
-              <button type="button" id="stopwatch-reset-btn" class="outline-btn">
-                초기화
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 7. BMI 계산기 -->
-        <section class="tool-card" id="card-bmi">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-num">07</span>
-              <h2>BMI 계산기</h2>
-            </div>
-            <p class="card-desc">신장과 체중을 입력해 체질량지수와 단계를 확인합니다.</p>
-          </div>
-          <div class="card-body">
-            <div class="input-row">
-              <input
-                type="number"
-                id="bmi-height-input"
-                placeholder="키 (cm)"
-                min="1"
-                step="0.1"
-              />
-              <input
-                type="number"
-                id="bmi-weight-input"
-                placeholder="체중 (kg)"
-                min="1"
-                step="0.1"
-              />
-            </div>
-            <button type="button" id="bmi-calc-btn" class="primary-btn">
-              BMI 계산하기
-            </button>
-          </div>
-          <div class="result-box" id="bmi-result">
-            <div>키와 체중을 입력해 주세요.</div>
-            <p class="result-note">※ BMI는 참고용 지표이며 건강 진단이 아닙니다.</p>
-          </div>
-        </section>
-
-        <!-- 8. 준비물 체크리스트 -->
-        <section class="tool-card" id="card-checklist">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-num">08</span>
-              <h2>준비물 체크리스트</h2>
-            </div>
-            <p class="card-desc">등교 전 챙겨야 할 물품과 할 일을 관리합니다.</p>
-          </div>
-          <div class="card-body">
-            <div class="input-row">
-              <input
-                type="text"
-                id="checklist-item-input"
-                placeholder="새 준비물 입력"
-              />
-              <button type="button" id="checklist-add-btn" class="primary-btn">
-                추가
-              </button>
-            </div>
-            <div class="checklist-summary" id="checklist-summary">
-              전체 3개 / 완료 0개
-            </div>
-            <div class="result-box checklist-box" id="checklist-result">
-              <ul id="checklist-list" class="checklist-list"></ul>
-            </div>
-          </div>
-        </section>
+    <!-- 배너와 리스트 경계에 떠 있는 캡슐형 입력창 -->
+    <div class="floating-input-capsule">
+      <div class="input-hover-zone" data-tooltip="할 일 추가">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="새로운 할 일을 입력하세요..."
+          autocomplete="off"
+        />
       </div>
-    </main>
+      <button type="button" id="add-btn" class="capsule-add-btn" data-tooltip="입력한 할 일 추가">
+        + 추가
+      </button>
+    </div>
 
-    <script src="./script.js"></script>
-  </body>
+    <!-- 개별 카드 형태로 분리된 할 일 목록 -->
+    <section class="list-section">
+      <ul class="todo-list" id="todo-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
 </html>
