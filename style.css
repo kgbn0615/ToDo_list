@@ -11,7 +11,6 @@ body {
   justify-content: center;
   align-items: center;
   padding: 24px;
-  /* 은은하게 퍼지는 연하늘 · 연분홍 · 연노랑 배경 */
   background: radial-gradient(circle at 15% 20%, #e0f2fe 0%, transparent 45%),
               radial-gradient(circle at 85% 25%, #fce7f3 0%, transparent 45%),
               radial-gradient(circle at 50% 85%, #fef9c3 0%, transparent 50%),
@@ -104,9 +103,9 @@ body {
 .floating-input-capsule {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: -25px 24px 20px;
-  padding: 6px 6px 6px 18px;
+  gap: 6px;
+  margin: -25px 24px 16px;
+  padding: 6px 6px 6px 16px;
   background: #ffffff;
   border-radius: 999px;
   border: 1.5px solid #e2e8f0;
@@ -122,13 +121,14 @@ body {
 .input-hover-zone {
   position: relative;
   flex: 1;
+  min-width: 0;
 }
 
 #todo-input {
   width: 100%;
   border: none;
   outline: none;
-  font-size: 14.5px;
+  font-size: 14px;
   font-family: inherit;
   color: #1e293b;
   background: transparent;
@@ -138,13 +138,33 @@ body {
   color: #94a3b8;
 }
 
+/* 우선순위 선택 드롭다운 */
+.priority-select {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 6px 10px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.priority-select:focus {
+  border-color: #93c5fd;
+  background: #ffffff;
+}
+
 .capsule-add-btn {
   position: relative;
-  height: 38px;
-  padding: 0 18px;
+  height: 36px;
+  padding: 0 16px;
   border: none;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   font-family: inherit;
   color: #1e293b;
@@ -164,6 +184,67 @@ body {
   padding: 4px 24px 28px;
 }
 
+/* [추가] 필터 & 전체 초기화 상단 툴바 */
+.list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* 완료 상태 필터 버튼 그룹 */
+.filter-group {
+  display: flex;
+  gap: 6px;
+}
+
+.filter-btn {
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-btn:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.filter-btn.active {
+  color: #1e293b;
+  font-weight: 700;
+  border-color: transparent;
+  background: linear-gradient(135deg, #d8f1ff 0%, #ffe4f2 100%);
+  box-shadow: 0 2px 8px rgba(244, 114, 182, 0.16);
+}
+
+/* [추가] 전체 초기화 버튼 스타일 */
+.clear-all-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #e11d48;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.clear-all-btn:hover {
+  background: #ffe4e6;
+  border-color: #fda4af;
+}
+
 .todo-list {
   list-style: none;
   display: flex;
@@ -171,11 +252,12 @@ body {
   gap: 10px;
 }
 
-/* 개별 할 일 카드 (기존의 줄 긋기 방식 대신 둥근 카드 형태) */
+/* 개별 할 일 카드 */
 .todo-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 14px 16px;
   background: #f8fafc;
   border: 1px solid #eef2f6;
@@ -194,13 +276,14 @@ body {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   cursor: pointer;
   user-select: none;
   flex: 1;
+  min-width: 0;
 }
 
-/* 둥근 사각형(스쿼클) 체크박스 */
+/* 둥근 사각형 체크박스 */
 .check-box {
   display: inline-flex;
   justify-content: center;
@@ -217,10 +300,35 @@ body {
   transition: all 0.2s ease;
 }
 
+/* 우선순위 배지 스타일 */
+.priority-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.priority-high {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.priority-medium {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.priority-low {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
 .todo-text {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   color: #1e293b;
+  word-break: break-all;
   transition: color 0.2s ease;
 }
 
@@ -234,6 +342,10 @@ body {
   border-color: transparent;
   background: linear-gradient(135deg, #7dd3fc, #f472b6);
   color: #ffffff;
+}
+
+.todo-item.completed .priority-badge {
+  opacity: 0.55;
 }
 
 .todo-item.completed .todo-text {
@@ -253,6 +365,7 @@ body {
   border: 1px solid #e2e8f0;
   border-radius: 999px;
   cursor: pointer;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
@@ -270,9 +383,7 @@ body {
   color: #94a3b8;
 }
 
-/* =========================================
-   공통 호버 툴팁(알림 말풍선)
-   ========================================= */
+/* 공통 호버 툴팁 */
 [data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;

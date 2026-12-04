@@ -13,12 +13,12 @@
     <header class="planner-banner">
       <div class="banner-top">
         <span class="date-chip" id="today-date">TODAY</span>
-        <span class="count-chip" id="status-bar">전체 2개 · 완료 0개</span>
+        <span class="count-chip" id="status-bar">전체 0개 · 완료 0개</span>
       </div>
       <h1>오늘의 할 일</h1>
       <p>작은 목표부터 하나씩 차근차근 채워보세요.</p>
 
-      <!-- 진행률 바 (새로운 디자인 포인트) -->
+      <!-- 진행률 바 -->
       <div class="progress-wrap">
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -37,6 +37,11 @@
           autocomplete="off"
         />
       </div>
+      <select id="priority-select" class="priority-select" aria-label="우선순위 선택">
+        <option value="high">높음</option>
+        <option value="medium" selected>보통</option>
+        <option value="low">낮음</option>
+      </select>
       <button type="button" id="add-btn" class="capsule-add-btn" data-tooltip="입력한 할 일 추가">
         + 추가
       </button>
@@ -44,6 +49,17 @@
 
     <!-- 개별 카드 형태로 분리된 할 일 목록 -->
     <section class="list-section">
+      <!-- 필터 버튼 + 전체 초기화 버튼 툴바 -->
+      <div class="list-toolbar">
+        <div class="filter-group" role="group" aria-label="할 일 상태 필터">
+          <button type="button" class="filter-btn active" data-filter="all">전체</button>
+          <button type="button" class="filter-btn" data-filter="active">진행 중</button>
+          <button type="button" class="filter-btn" data-filter="completed">완료</button>
+        </div>
+        <!-- [추가] 전체 초기화 버튼 -->
+        <button type="button" id="clear-all-btn" class="clear-all-btn">전체 초기화</button>
+      </div>
+
       <ul class="todo-list" id="todo-list"></ul>
     </section>
   </main>
